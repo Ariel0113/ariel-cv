@@ -1567,13 +1567,10 @@ section,
 .services .service-item h3 {
   font-size: 1.1rem;
   margin-bottom: 8px;
+  transition: color 0.3s ease;
 }
 
-.services .service-item h3 a {
-  color: var(--heading-color);
-}
-
-.services .service-item h3 a:hover {
+.services .service-item:hover h3 {
   color: var(--accent-color);
 }
 
@@ -2183,7 +2180,9 @@ section,
   border-radius: 14px;
   padding: 24px;
   height: 100%;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   box-shadow: 0 8px 20px rgba(95, 102, 79, 0.05);
 }
 
