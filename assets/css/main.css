@@ -1701,18 +1701,62 @@ section,
   margin-top: 0;
 }
 
+.contact .contact-layout {
+  --bs-gutter-x: 3.5rem;
+}
+
+.contact .contact-copy {
+  max-width: 520px;
+  padding-top: 14px;
+}
+
+.contact .contact-eyebrow {
+  color: var(--accent-color);
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem !important;
+}
+
 .contact-profile-card {
   margin-top: 0;
 }
 
 .contact .content h2 {
   font-weight: 700;
-  line-height: 1.2;
+  font-size: clamp(1.7rem, 3vw, 2.65rem);
+  line-height: 1.32;
   color: var(--heading-color);
+  letter-spacing: 0;
+  margin-bottom: 0.9rem !important;
 }
 
 .contact .content .lead {
   color: var(--muted-color);
+  font-size: 1.08rem;
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 2rem !important;
+}
+
+.contact .contact-info {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.contact .contact-info .info-item {
+  gap: 1rem;
+  font-size: 1rem;
+  color: var(--heading-color);
+  font-weight: 500;
+}
+
+.contact .contact-info .info-item i {
+  width: 1.6rem;
+  color: var(--accent-color);
+  font-size: 1.45rem;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .contact .contact-info-centered .info-item {
@@ -1746,22 +1790,38 @@ section,
 
 .contact .contact-form {
   background-color: var(--surface-color);
-  border: none;
-  box-shadow: 0 12px 30px rgba(95, 102, 79, 0.05);
-  border-radius: 16px;
+  border: 1px solid rgba(123, 129, 97, 0.1);
+  box-shadow: 0 18px 45px rgba(95, 102, 79, 0.07);
+  border-radius: 20px;
+}
+
+.contact .contact-message-card {
+  padding: 30px;
 }
 
 .contact .contact-form .form-control,
 .contact .contact-form .form-select {
-  padding: 0.75rem 1.25rem;
+  min-height: 48px;
+  padding: 0.65rem 1.05rem;
   border-color: #ddd4c3;
-  border-radius: 8px;
+  border-radius: 12px;
   font-size: 1rem;
   background-color: #fffdfa;
+  color: var(--default-color);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.contact .contact-form textarea.form-control {
+  min-height: 160px;
+  resize: vertical;
 }
 
 .contact .contact-form .form-control:focus,
 .contact .contact-form .form-select:focus {
+  background-color: var(--surface-color);
   border-color: color-mix(in srgb, var(--accent-color), transparent 45%);
   box-shadow: 0 0 0 0.25rem
     color-mix(in srgb, var(--accent-color), transparent 88%);
@@ -1772,6 +1832,37 @@ section,
   color: color-mix(in srgb, var(--muted-color), transparent 35%);
 }
 
+.contact .contact-form-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(123, 129, 97, 0.14);
+  background-color: var(--soft-accent-2);
+  color: var(--heading-color);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 8px 18px rgba(95, 102, 79, 0.05);
+}
+
+.contact .contact-form-notice i {
+  color: var(--accent-color);
+  font-size: 1.15rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.contact .contact-form-notice-error {
+  border-color: rgba(166, 92, 74, 0.22);
+  background-color: #fbf4ef;
+  color: #7c4f43;
+}
+
+.contact .contact-form-notice-error i {
+  color: #a65c4a;
+}
+
 .contact .contact-form .btn-submit {
   background: linear-gradient(
     135deg,
@@ -1779,11 +1870,15 @@ section,
     var(--accent-color-2)
   );
   color: var(--contrast-color);
-  padding: 0.75rem 2rem;
-  font-weight: 500;
-  border-radius: 8px;
+  min-height: 48px;
+  padding: 0.65rem 2rem;
+  font-weight: 600;
+  border-radius: 12px;
   transition: all 0.3s ease;
   border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .contact .contact-form .btn-submit:hover {
@@ -2259,6 +2354,20 @@ section,
   }
 }
 
+@media (max-width: 991px) {
+  .contact .contact-copy {
+    max-width: none;
+  }
+
+  .contact .content h2 {
+    font-size: clamp(1.65rem, 6vw, 2.35rem);
+  }
+
+  .contact .contact-message-card {
+    padding: 26px;
+  }
+}
+
 @media (max-width: 576px) {
   /* Hero stats wrap on small screens */
   .hero .hero-stats {
@@ -2282,6 +2391,24 @@ section,
   /* Contact profile card padding */
   .contact-profile-card {
     padding: 20px;
+  }
+
+  .contact .contact-message-card {
+    padding: 18px;
+  }
+
+  .contact .contact-info {
+    gap: 1.2rem;
+  }
+
+  .contact .contact-info .info-item {
+    align-items: flex-start !important;
+    gap: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .contact .contact-form textarea.form-control {
+    min-height: 150px;
   }
 
   /* Services left column padding */
@@ -2311,8 +2438,7 @@ section,
   }
 
   /* Contact section columns: full width on mobile */
-  .contact .col-lg-5,
-  .contact .col-lg-7 {
+  .contact .col-lg-6 {
     width: 100%;
   }
 }
@@ -2361,47 +2487,71 @@ section,
 
 /* 記者身份說明帶 */
 .news-byline-banner {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
   gap: 10px;
-  padding: 8px 16px;
+  width: 100%;
+  margin-bottom: 2rem;
+  padding: 10px 18px;
   background: var(--soft-accent-2, #f2f3ec);
   border-left: 3px solid var(--accent-color, #7b8161);
-  border-radius: 0 6px 6px 0;
-  margin-bottom: 2rem;
-  font-size: 0.82rem;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.84rem;
   color: var(--muted-color, #888);
 }
+
+.news-byline-banner i {
+  color: var(--accent-color, #7b8161);
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.news-byline-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(123, 129, 97, 0.18);
+}
+
 .news-byline-banner strong {
   color: var(--heading-color, #2c2c2c);
 }
 
 /* 篩選 tab（沿用 portfolio-filters 風格） */
 .news-filters {
-  list-style: none;
   padding: 0;
-  margin: 0 0 2rem 0;
+  margin: 0 0 40px;
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 15px;
+  list-style: none;
 }
+
 .news-filters li {
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 20px;
   cursor: pointer;
-  padding: 6px 18px;
-  border-radius: 50px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  border: 1.5px solid rgba(123, 129, 97, 0.25);
-  color: var(--muted-color, #888);
-  transition: all 0.25s ease;
+  border-radius: 30px;
+  background-color: #ffffff;
+  color: var(--default-color);
+  transition: all 0.3s ease-in-out;
+  border: 1px solid rgba(123, 129, 97, 0.1);
   user-select: none;
 }
-.news-filters li:hover,
+
+.news-filters li:hover {
+  background-color: var(--soft-accent);
+  color: var(--heading-color);
+  transform: translateY(-2px);
+}
+
 .news-filters li.filter-active {
-  background: var(--accent-color, #7b8161);
-  color: #fff;
-  border-color: var(--accent-color, #7b8161);
+  background-color: var(--accent-color);
+  color: var(--contrast-color);
 }
 
 /* ---- Hero / Lead Story ---- */
@@ -2412,7 +2562,9 @@ section,
   border-radius: 0 10px 10px 0;
   padding: 32px 36px;
   cursor: pointer;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2476,7 +2628,9 @@ section,
   flex-direction: column;
   gap: 12px;
   cursor: pointer;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 .news-mid-card:hover {
   box-shadow: 0 8px 28px rgba(95, 102, 79, 0.12);
@@ -2541,7 +2695,7 @@ section,
 .news-brief-item:hover {
   background: var(--soft-accent-2, #f0ece4);
 }
-.news-brief-col:nth-last-child(-n+2) .news-brief-item {
+.news-brief-col:nth-last-child(-n + 2) .news-brief-item {
   border-bottom: none;
 }
 .news-brief-content {
@@ -2581,7 +2735,9 @@ section,
   color: var(--accent-color, #7b8161);
   flex-shrink: 0;
   opacity: 0.4;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 .news-brief-item:hover .news-brief-arrow {
   opacity: 1;
@@ -2655,7 +2811,7 @@ section,
 }
 .news-section-divider::before,
 .news-section-divider::after {
-  content: '';
+  content: "";
   flex: 1;
   height: 1px;
   background: rgba(123, 129, 97, 0.2);
@@ -2864,6 +3020,16 @@ section,
 
 /* ---- Responsive ---- */
 @media (max-width: 767px) {
+  .news-byline-banner {
+    justify-content: flex-start;
+    padding: 12px 14px;
+    text-align: left;
+  }
+
+  .news-byline-divider {
+    display: none;
+  }
+
   .news-stats-strip {
     gap: 16px;
   }
@@ -2879,7 +3045,7 @@ section,
   .news-brief-col:nth-child(odd) .news-brief-item {
     border-right: none;
   }
-  .news-brief-col:nth-last-child(-n+2) .news-brief-item {
+  .news-brief-col:nth-last-child(-n + 2) .news-brief-item {
     border-bottom: 1px solid rgba(123, 129, 97, 0.1);
   }
   .news-brief-col:last-child .news-brief-item {
